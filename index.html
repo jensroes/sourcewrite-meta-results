@@ -1829,19 +1829,37 @@ v_g\approx\frac{s_{change}^{2}}{s_{pre}^{2}(n-1)}+\frac{g_{change}^{2}}{2(n-1)}.
 </div>
 <div id="intervention-component-predictors" class="section level2">
 <h2>Intervention-Component Predictors</h2>
-<p>Component analyses include strategies/text structure, organisational scaffolds,
-modelling/worked examples and feedback/revision/self-regulation jointly, not as
-four mutually exclusive intervention types. For posttest group differences, each
-predictor is intervention provision minus comparator provision: 1 indicates a
-component present only in the intervention, -1 only in the comparator, and 0 shared
-provision or absence in both. Combined groups can yield fractional differences.
-Each study/outcome estimate enters once despite overlapping components.</p>
-<p>For intervention-group pre/post gains, component provision is coded within that
-group, not subtracted from its comparator. Components co-occur in these data, so
-gains are estimated for the observed combinations rather than attributing a gain
-to each component in isolation. Both analyses describe magnitudes, uncertainty
-and probabilities of positive effects; an interval containing zero is not a reason
-to omit an estimate.</p>
+<p>The posttest and pre/post component analyses have different predictors and targets.
+For <strong>posttest group differences</strong>, one meta-regression per outcome includes four
+predictors together: strategies/text structure, organisational scaffolds,
+modelling/worked examples and feedback/revision/self-regulation. Each predictor
+is intervention provision minus comparator provision: 1 indicates a component
+present only in the intervention, -1 only in the comparator, and 0 shared provision
+or absence in both. Combined groups can yield fractional differences. A coefficient
+describes the association with a larger posttest group contrast, conditional on
+the other three component differences.</p>
+<p>For <strong>intervention-group pre/post gains</strong>, membership describes what that group
+received, without subtracting comparator provision. The available gains contain
+only two observed component combinations per outcome, not enough independent
+variation to separate four component contributions. We therefore fit one
+random-effects meta-regression per outcome with <strong>component combination as its
+predictor</strong>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>c</mi><mi>h</mi><mi>a</mi><mi>n</mi><mi>g</mi><mi>e</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>∣</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_{change,i}\mid\theta_i\sim N(\theta_i,v_i),\qquad
+\theta_i=\mu_{b(i)}+u_i,\qquad u_i\sim N(0,\tau^2).
+</annotation></semantics></math>
+Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b(i)</annotation></semantics></math> identifies the combination used in study <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">\mu_{b(i)}</annotation></semantics></math> is
+its modelled average pre/post gain, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math> is the gain’s sampling variance, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> allows for remaining between-study differences. The two combination
+means are estimated jointly, with regularisation of their difference, rather than
+by fitting an independent model for each component. Each study/outcome estimate
+enters once despite overlapping ingredients.</p>
+<p>For example, the strategies/scaffolds/modelling/feedback row estimates average
+change from students’ own baselines in interventions containing that whole
+combination. It is <strong>not the sum of four component effects</strong>, an effect attributed
+to any one component, or a comparison against students receiving none of them.
+Magnitudes, uncertainty and positive-gain probabilities are reported regardless
+of whether an interval includes zero.</p>
 </div>
 <div id="outcome-coverage" class="section level2">
 <h2>Outcome Coverage</h2>
@@ -2152,6 +2170,10 @@ Comparator
 </div>
 <div id="gains-by-component-combination" class="section level2">
 <h2>Gains by Component Combination</h2>
+<p>Each row below is a modelled <strong>within-intervention pre/post gain for the named
+combination</strong>, not that combination’s advantage over a comparator. Strategies,
+scaffolds, modelling and feedback can be delivered together; their joint gain
+cannot be divided into four separate contributions from these data.</p>
 <p>For interventions combining strategies, modelling and feedback, estimated integration
 gain was <strong>0.58</strong> baseline SDs (95% probability interval
 [-0.10, 1.43]), with a
@@ -2212,7 +2234,7 @@ Strategies, modelling and feedback
 Integration
 </td>
 <td style="text-align:left;">
-All four components
+Strategies, scaffolds, modelling and feedback
 </td>
 <td style="text-align:right;">
 3
@@ -2252,7 +2274,7 @@ Strategies, modelling and feedback
 Coverage
 </td>
 <td style="text-align:left;">
-All four components
+Strategies, scaffolds, modelling and feedback
 </td>
 <td style="text-align:right;">
 5
@@ -2292,7 +2314,7 @@ Modelling and feedback
 Holistic quality
 </td>
 <td style="text-align:left;">
-All four components
+Strategies, scaffolds, modelling and feedback
 </td>
 <td style="text-align:right;">
 5
