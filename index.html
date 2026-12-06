@@ -2518,40 +2518,101 @@ contributions.</p>
 </div>
 <div id="gains-by-component-combination" class="section level2">
 <h2>Gains by Component Combination</h2>
-<p>For intervention-group pre/post gains, membership describes what that group received, without subtracting comparator provision. The available coded gains contain two observed combinations for integration and coverage, and three for holistic quality, not enough independent variation to separate four component contributions. We therefore fit one random-effects meta-regression per outcome with component combination as its
-predictor:
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>c</mi><mi>h</mi><mi>a</mi><mi>n</mi><mi>g</mi><mi>e</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>∣</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-g_{change,i}\mid\theta_i\sim N(\theta_i,v_i),\qquad
-\theta_i=\mu_{b(i)}+u_i,\qquad u_i\sim N(0,\tau^2).
+<p>Here we ask <strong>how much participants improved in interventions using each observed
+combination of components</strong>. We do not subtract comparator-group improvement.</p>
+<p>For each outcome, the analysis has three steps:</p>
+<ol style="list-style-type: decimal">
+<li>Calculate each intervention group’s standardised pre/post gain, as described above.</li>
+<li>Identify the complete combination it received, such as strategies, scaffolds, modelling and feedback.</li>
+<li>Fit one joint random-effects meta-regression with that combination as a categorical predictor. This estimates an average gain for each observed combination, accounting for sampling uncertainty and remaining differences between studies.</li>
+</ol>
+<p>In compact form, the model is:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_i=\mu_{\mathrm{combination}(i)}+u_i+e_i.
 </annotation></semantics></math>
-Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b(i)</annotation></semantics></math> identifies the combination used in study <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><annotation encoding="application/x-tex">\mu_{b(i)}</annotation></semantics></math> is
-its modelled average pre/post gain, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math> is the gain’s sampling variance, and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> allows for remaining between-study differences. The combination
-means are estimated jointly, with regularisation of their differences, rather than
-by fitting an independent model for each component. Each study/outcome estimate
-enters once despite overlapping ingredients.</p>
-<p>In the fitted parameterisation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>b</mi></msub><mo>=</mo><mi>m</mi><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>q</mi><mrow><mi>b</mi><mi>j</mi></mrow></msub><msub><mi>d</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mu_b=m+\sum_{j=1}^{K-1}q_{bj}d_j</annotation></semantics></math>,
-where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is the number of observed combinations for that outcome. The
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> values are orthogonal, sum-zero contrasts scaled so every pairwise
-combination difference has prior SD 0.5. For two combinations this reduces to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m-d/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m+d/2</annotation></semantics></math>. These are <strong>combination contrasts, not individual
-component coefficients</strong>. Priors are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m\sim N(0,1)</annotation></semantics></math>, independent
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_j\sim N(0,0.5^2)</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>∼</mo><mo>HalfNormal</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tau\sim\operatorname{HalfNormal}(0.5)</annotation></semantics></math>.
-The <code>brms</code> formula is
-<code>g | se(se, sigma = FALSE) ~ 0 + Intercept + package_contrast1 + (1 | sample_id)</code>;
-holistic quality also includes <code>package_contrast2</code> for its third combination.</p>
-<p>For example, the strategies/scaffolds/modelling/feedback row estimates average change from students’ own baselines in interventions containing that whole combination.</p>
-<p>Each row below is a modelled within-intervention pre/post gain for the named combination. Strategies, scaffolds, modelling and feedback can be delivered together; their joint gain cannot be divided into four separate contributions from these data.</p>
-<p>The scaffold-and-feedback combination is represented by one cohort <span class="citation">(<a href="#ref-chau2025">Chau, 2025</a>)</span>,
-with an observed gain of 0.02. Its modelled mean borrows information from the
-other combinations through the joint model, rather than reproducing that single
-study’s gain.</p>
+Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math> is the observed gain in study <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> is the average gain
+for its combination, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math> is that study’s departure from the combination
+average, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>i</mi></msub><annotation encoding="application/x-tex">e_i</annotation></semantics></math> is sampling error. All are in baseline-SD units.
+The combination averages are estimated together, with priors that stabilise
+their differences. More precise studies carry more weight, but genuine
+between-study variation is also allowed; this is not a simple arithmetic average.</p>
+<p>The available coded gains contain two observed combinations for integration and
+coverage, and three for holistic quality. This is insufficient variation to
+separate four component contributions. <strong>Each study/outcome gain enters once,
+under its whole combination</strong>, not once for each ingredient.</p>
+<p>The priors centre the mean across combinations at zero (SD 1) and each pairwise
+combination difference at zero (SD 0.5). The between-study SD has a half-normal
+prior with scale 0.5.</p>
+<p><strong>Worked example: integration with strategies, scaffolds, modelling and feedback.</strong>
+Four studies in the analysis used this combination <span class="citation">(<a href="#ref-barzilai2020">Barzilai et al., 2020</a>; <a href="#ref-cuevas2024">Cuevas et al., 2024</a>; <a href="#ref-gonzalezlamas2016">González-Lamas et al., 2016</a>; <a href="#ref-mateos2018">Mateos et al., 2018</a>)</span>. Their observed intervention-group gains were:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Observed integration gains for one complete component combination, in baseline-SD units">
+<table class="table evidence-table">
+<caption>
+<span id="tab:component-combination-worked-example">Table 9: </span>Observed integration gains for one complete component combination, in baseline-SD units
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+Study
+</th>
+<th style="text-align:left;">
+Observed Pre/Post Gain
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Cuevas et al. (2024)
+</td>
+<td style="text-align:left;">
+1.28
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mateos et al. (2018)
+</td>
+<td style="text-align:left;">
+0.95
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Gonzalez-Lamas et al. (2016)
+</td>
+<td style="text-align:left;">
+2.93
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Barzilai et al. (2020)
+</td>
+<td style="text-align:left;">
+0.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The joint model estimates <strong>one average gain of 1.04</strong>
+for this combination (95% probability interval
+[0.38, 1.63]). This means an
+average improvement of about one baseline SD from participants’ own pretests.
+It does <strong>not</strong> mean that each of the four components produced that gain, or that
+the intervention improved scores by that amount more than its comparator.</p>
+<p>The same model estimates a separate average for strategies, modelling and
+feedback <strong>without scaffolds</strong>, based on two other studies. Both combination
+averages are estimated together; their difference is allowed to vary but is
+stabilised by the prior.</p>
+<p>For holistic quality, the scaffold-and-feedback combination has only one cohort
+<span class="citation">(<a href="#ref-chau2025">Chau, 2025</a>)</span>, with an observed gain of 0.02. Its modelled average also borrows
+information through the joint model; it need not reproduce that single gain.</p>
 <p>Average gain across comparable studies describes the modelled average pre/post improvement for that component combination. Its probability of being positive concerns this group-level average. For example, for interventions combining strategies, modelling and feedback, estimated integration gain was <strong>0.56</strong> baseline SDs (95% probability interval [-0.13, 1.37]), with a <strong>94.8%</strong> probability that the average gain across comparable studies was positive. With a wider prior for differences between component combinations, the probability of a positive average gain was <strong>82.2%</strong>.
 Its reference interval includes zero, but it also allows substantial positive improvement; this is not an estimate of negligible gain.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Modelled intervention-group gains by observed component combination, in baseline-SD units">
 <table class="table evidence-table">
 <caption>
-<span id="tab:component-gain-summary">Table 9: </span>Modelled intervention-group gains by observed component combination, in baseline-SD units
+<span id="tab:component-gain-summary">Table 10: </span>Modelled intervention-group gains by observed component combination, in baseline-SD units
 </caption>
 <thead><tr>
 <th style="text-align:left;">
@@ -2780,7 +2841,7 @@ labelled not reported when the primary paper does not establish it.</p>
 <div class="table-scroll study-table outcome-measures-table" tabindex="0" role="region" aria-label="Main multi-source synthesis datasets and outcome measures; sample sizes refer to analysed units">
 <table class="table evidence-table">
 <caption>
-<span id="tab:included-studies">Table 10: </span>Main multi-source synthesis datasets and outcome measures; sample sizes refer to analysed units
+<span id="tab:included-studies">Table 11: </span>Main multi-source synthesis datasets and outcome measures; sample sizes refer to analysed units
 </caption>
 <thead><tr>
 <th style="text-align:left;">

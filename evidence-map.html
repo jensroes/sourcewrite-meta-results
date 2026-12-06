@@ -63,7 +63,7 @@
       </div>
       <div class="subtoolbar">
         <button id="open-filters" class="icon-button mobile-only" title="Study filters" aria-label="Open study filters" aria-expanded="false"><i data-lucide="sliders-horizontal"></i></button>
-        <label id="grouping-label">Group by <select id="grouping"><option value="family">Outcome family</option><option value="method">Operationalisation</option></select></label>
+        <label id="grouping-label">Group by <select id="grouping"><option value="family">Outcome family</option></select></label>
         <div id="role-control" class="role-control" role="group" aria-label="Study group" hidden><button data-role="intervention" aria-pressed="true">Intervention</button><button data-role="comparison" aria-pressed="false">Comparator</button></div>
         <div id="focus-label" class="focus-label" hidden><span></span><button id="clear-focus" class="icon-button" title="Clear selected attribute" aria-label="Clear selected attribute"><i data-lucide="x"></i></button></div>
         <div class="plot-actions">
@@ -83,7 +83,7 @@
   <dialog id="about-dialog"><div class="dialog-heading"><h2>Scope and Coding</h2><button id="close-about" class="icon-button" aria-label="Close scope and coding" title="Close"><i data-lucide="x"></i></button></div>
     <p id="scope-description"></p>
     <p>The map is a descriptive companion to the meta-analysis, not a complete systematic review or an inventory of every outcome reported by each author. Related reports are a selected, verified set, not all screened exclusions.</p>
-    <p>Outcome families are kept separate from the original scoring rules and scales. A documented measure can be absent from the numerical pools. Method groupings are provisional, AI-assisted descriptive coding; they do not establish scale equivalence.</p>
+    <p>Outcome families are kept separate from the authors' scoring rules and scales. A documented measure can be absent from the numerical pools. Grouping outcomes into a family does not establish scale equivalence.</p>
     <p>Intervention and comparator ingredients retain their original group-specific codes. Unknown is not absence. Report-level candidates without group-specific codes are not assigned invented component memberships.</p>
     <p>The seven-component view reproduces the overview's intervention descriptions at dataset level. Only four have separate intervention/comparator codes in the meta-regression. A component not listed in the overview is not proved absent from the study.</p>
     <p>Optional dot areas show the absolute value of one selected standardised effect, with a small minimum mark at zero. Blue is positive, orange is negative, and hollow marks have no matching estimate. Posttest contrasts and descriptive pre/post gains are never averaged together. Approximate sampling intervals accompany individual effects; sizes do not express precision, causal certainty or component effectiveness.</p>
@@ -111,7 +111,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   'use strict';
   const data = JSON.parse(document.getElementById('evidence-data').textContent);
   const byId = id => document.getElementById(id);
-  const methods = new Map(data.methods.map(m => [m.id, m.label]));
   const entities = new Map(data.entities.map(e => [e.id, e]));
   const measures = new Map(data.entities.map(e => [e.id, data.measures.filter(m => m.entity_id === e.id)]));
   const colours = {integration:'#087f75',coverage:'#416aab',holistic_quality:'#b65168',related:'#927131'};
@@ -160,10 +159,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     return measures.get(e.id).filter(m => !family || m.family === family);
   }
   function attributes(e) {
-    if (state.axis === 'outcomes') return [...new Map(filteredMeasures(e).map(m => {
-      const key = state.grouping === 'family' ? m.family : m.method;
-      return [key,{id:`outcome:${key}`,label:state.grouping === 'family' ? data.families[key] : methods.get(key),colour:colours[m.family]}];
-    })).values()];
+    if (state.axis === 'outcomes') return [...new Map(filteredMeasures(e).map(m =>
+      [m.family,{id:`outcome:${m.family}`,label:data.families[m.family],colour:colours[m.family]}])).values()];
     if (state.axis === 'population') {
       const groupLabel = x => state.grouping === 'language' ? languageNames[x.language_status] : state.grouping === 'sources' ? clean(x.sources?.label) : x.population;
       const key = groupLabel(e);
@@ -194,7 +191,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       if (byId('source-count').value && sourceBand(e) !== byId('source-count').value) return false;
       if (byId('effect-size').value !== 'none' && byId('effect-only').checked && !selectedEffect(e)) return false;
       if (!filteredMeasures(e).length) return false;
-      if (query && !normalise([e.label,e.title,e.sample,e.intervention,e.dosage,...measures.get(e.id).map(m => `${m.name} ${m.description} ${methods.get(m.method)}`)].join(' ')).includes(query)) return false;
+      if (query && !normalise([e.label,e.title,e.sample,e.intervention,e.dosage,...measures.get(e.id).map(m => `${m.name} ${m.description}`)].join(' ')).includes(query)) return false;
       return !state.focus || attributes(e).some(a => a.id === state.focus.id);
     });
   }
@@ -210,12 +207,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     byId('empty-state').hidden = visible.length > 0;
   }
   function configureAxis() {
-    byId('grouping-label').hidden = false;
+    byId('grouping-label').hidden = state.axis === 'outcomes';
     byId('role-control').hidden = state.axis !== 'interventions' || state.grouping === 'reported_components';
     const select = byId('grouping'); select.replaceChildren();
     if (state.axis === 'population') { option(select,'population','Population'); option(select,'language','Task language'); option(select,'sources','Assessment sources'); }
     else if (state.axis === 'interventions') { option(select,'reported_components','All seven: overview coding'); option(select,'modelled_components','Four: group-specific coding'); }
-    else { option(select,'family','Outcome family'); option(select,'method','Operationalisation'); }
+    else { option(select,'family','Outcome family'); }
     select.value = state.grouping;
     for (const b of document.querySelectorAll('[data-axis]')) b.setAttribute('aria-selected',String(b.dataset.axis === state.axis));
   }
@@ -334,7 +331,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     for (const m of measures.get(e.id)) {
       const section = el('section',null,{class:'measure-record','data-measure':m.id});
       const family = el('div',data.families[m.family],{class:'measure-family'}); family.style.color = colours[m.family];
-      section.append(family,el('h4',m.name),el('p',m.description),el('p',`Scoring type: ${methods.get(m.method)}`,{class:'scale'}),el('p',`Scale: ${m.scale}`,{class:'scale'}));
+      section.append(family,el('h4',m.name),el('p',m.description),el('p',`Scale: ${m.scale}`,{class:'scale'}));
       section.append(el('div',m.status,{class:'measure-status'}),el('span',`Primary report, physical PDF pp. ${m.source_pages}`,{class:'page-reference'}));
       for(const fx of data.effects.filter(x => x.entity_id === e.id && x.family === m.family)) {
         const kind = fx.type === 'posttest' ? 'Posttest intervention-comparator difference' : `${fx.role === 'intervention' ? 'Intervention' : 'Comparator'} pre/post gain`;
@@ -419,7 +416,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   byId('export-button').addEventListener('click',() => { byId('export-menu').hidden = !byId('export-menu').hidden; byId('export-button').setAttribute('aria-expanded',String(!byId('export-menu').hidden)); });
   document.querySelectorAll('[data-export]').forEach(button => button.addEventListener('click',() => {
     if (button.dataset.export === 'studies') download('synthesis-evidence-studies.csv','text/csv;charset=utf-8',csv(visible.map(e => ({id:e.id,paper_id:e.paper_id,record_type:e.kind,citation:e.label,title:e.title,year:e.year,status:e.status,population:e.population,sample:e.sample,country:e.country,task_language:e.language,design:e.design,intervention:e.intervention,duration:e.dosage,prepost_interval:e.interval,assessment_sources:e.sources?.label,source_count_status:e.sources?.status,source_count_pages:e.sources?.pages,overview_components:e.reported_components?.map(c => data.components[c]).join('; '),selected_effect:byId('effect-size').value === 'none' ? '' : selectedEffect(e) ? effectText(selectedEffect(e)) : '',primary_url:e.url}))));
-    if (button.dataset.export === 'outcomes') download('synthesis-evidence-outcomes.csv','text/csv;charset=utf-8',csv(visible.flatMap(e => filteredMeasures(e).map(m => ({paper_id:e.paper_id,record_id:e.id,citation:e.label,family:data.families[m.family],author_measure:m.name,operationalisation:methods.get(m.method),scale:m.scale,scoring:m.description,pooling_status:m.status,source_pages:m.source_pages,primary_url:e.url,coding_status:m.coding_status})))));
+    if (button.dataset.export === 'outcomes') download('synthesis-evidence-outcomes.csv','text/csv;charset=utf-8',csv(visible.flatMap(e => filteredMeasures(e).map(m => ({paper_id:e.paper_id,record_id:e.id,citation:e.label,family:data.families[m.family],author_measure:m.name,scale:m.scale,scoring:m.description,pooling_status:m.status,source_pages:m.source_pages,primary_url:e.url,coding_status:m.coding_status})))));
     if (button.dataset.export === 'svg') {
       if (state.view !== 'network') setView('network');
       const clone = byId('network').cloneNode(true); clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
