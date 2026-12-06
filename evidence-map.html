@@ -238,7 +238,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
     const concepts = [...hubs.values()].sort((a,b) => sortLabels(a.label,b.label));
     const width = concepts.length > 8 ? Math.max(1000,viewportWidth) : viewportWidth;
-    const columns = concepts.length > 8 ? 4 : Math.max(1,Math.min(3,Math.floor(width/220)));
+    const columns = concepts.length > 8 ? 4 : concepts.length <= 1 ? 1 : Math.min(3,Math.max(2,Math.floor(width/220)));
     const rows = Math.max(1,Math.ceil(concepts.length / columns));
     const height = Math.max(viewportHeight,rows*110+100);
     concepts.forEach((a,i) => { a.fx = 80 + (width-160)*(columns === 1 ? .5 : (i%columns)/(columns-1)); a.fy = 70 + (height-170)*(rows === 1 ? .5 : Math.floor(i/columns)/(rows-1)); });
