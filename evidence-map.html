@@ -93,8 +93,7 @@
     <p id="scope-description"></p>
     <p>The map is a descriptive companion to the meta-analysis, not a complete systematic review or an inventory of every outcome reported by each author. Related reports are a selected, verified set, not all screened exclusions.</p>
     <p>Outcome families are kept separate from the authors' scoring rules and scales. A documented measure can be absent from the numerical pools. Grouping outcomes into a family does not establish scale equivalence.</p>
-    <p>Intervention and comparator ingredients retain their original group-specific codes. Unknown is not absence. Report-level candidates without group-specific codes are not assigned invented component memberships.</p>
-    <p>The seven-component view reproduces the overview's intervention descriptions at dataset level. Only four have separate intervention/comparator codes in the meta-regression. A component not listed in the overview is not proved absent from the study.</p>
+    <p>The seven intervention categories reproduce the overview's descriptions at dataset level. Four-component intervention/comparator codes are retained in study details. Unknown or unlisted components are not proved absent, and report-level candidates are not assigned invented group codes.</p>
     <p>Optional dot areas show the absolute value of one selected standardised effect, with a small minimum mark at zero. Blue is positive, orange is negative, and hollow marks have no matching estimate. Posttest contrasts and descriptive pre/post gains are never averaged together. Approximate sampling intervals accompany individual effects; sizes do not express precision, causal certainty or component effectiveness.</p>
     <p>Source counts concern documents assigned for the writing assessment, not texts used during instruction or documents actually cited. Minimum requirements and varying sets are distinguished from fixed counts; an unknown count is not zero.</p>
     <p>Themes describe the selected writing assessment and the actual group provision. Assessment aids are separate from access to original sources or use of self-generated strategies. Some absence codes are qualified judgements from specified assessment protocols; an unreported condition stays unknown. Feedback types concern instruction and do not establish feedback during the test.</p>
@@ -191,16 +190,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       const all = [...new Set(data.entities.map(groupLabel))].sort(sortLabels);
       return [{id:`population:${key}`,label:key,colour:palette[all.indexOf(key)%palette.length]}];
     }
-    if (state.grouping === 'reported_components') {
+    if (state.axis === 'interventions') {
       return e.reported_components?.length ? e.reported_components.map(c => ({id:`component:${c}`,label:data.components[c],colour:componentColours[c]})) :
         [{id:'component:not_coded',label:'Not descriptively coded',colour:'#7a858d'}];
     }
-    const groups = e.groups.filter(g => g.role === state.role);
-    if (!groups.length) return [{id:`component:${e.kind === 'report' ? 'not_coded' : 'no_group'}`,label:e.kind === 'report' ? 'Not group-coded' : 'No comparator group',colour:'#7a858d'}];
-    const recorded = data.modelled_components.filter(c => groups.some(g => g[c] === 1));
-    if (recorded.length) return recorded.map(c => ({id:`component:${c}`,label:data.components[c],colour:componentColours[c]}));
-    const complete = groups.every(g => data.modelled_components.every(c => g[c] === 0));
-    return [{id:`component:${complete ? 'none' : 'unknown'}`,label:complete ? 'None of four coded components' : 'Component coding unknown',colour:'#7a858d'}];
+    return [];
   }
   function filterEntities() {
     const query = normalise(byId('search').value.trim());
@@ -235,13 +229,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     byId('empty-state').hidden = visible.length > 0;
   }
   function configureAxis() {
-    byId('grouping-label').hidden = state.axis === 'outcomes';
-    byId('role-control').hidden = !((state.axis === 'interventions' && state.grouping === 'modelled_components') || (state.axis === 'themes' && state.grouping === 'feedback'));
+    byId('grouping-label').hidden = state.axis === 'outcomes' || state.axis === 'interventions';
+    byId('role-control').hidden = !(state.axis === 'themes' && state.grouping === 'feedback');
     const select = byId('grouping'); select.replaceChildren();
     if (state.axis === 'population') { option(select,'population','Population'); option(select,'language','Task language'); option(select,'sources','Assessment sources'); }
-    else if (state.axis === 'interventions') { option(select,'reported_components','All seven: overview coding'); option(select,'modelled_components','Four: group-specific coding'); }
     else if(state.axis === 'themes') for(const [key,label] of Object.entries({purpose:'Writing purpose',assessment_support:'Assessment aids',feedback:'Feedback source',materials_transfer:'Assessment materials',topic_transfer:'Topic novelty',delay:'Assessment delay'})) option(select,key,label);
-    else { option(select,'family','Outcome family'); }
+    else if(state.axis === 'outcomes') { option(select,'family','Outcome family'); }
     select.value = state.grouping;
     for (const b of document.querySelectorAll('[data-axis]')) b.setAttribute('aria-selected',String(b.dataset.axis === state.axis));
   }
@@ -450,7 +443,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   });
   for (const id of ['reset-filters','empty-reset']) byId(id).addEventListener('click',reset);
   document.querySelectorAll('[data-axis]').forEach(button => button.addEventListener('click',() => {
-    state.axis = button.dataset.axis; state.grouping = state.axis === 'population' ? 'population' : state.axis === 'interventions' ? 'reported_components' : state.axis === 'themes' ? 'purpose' : 'family'; state.focus = null; configureAxis(); render();
+    state.axis = button.dataset.axis; state.grouping = state.axis === 'population' ? 'population' : state.axis === 'interventions' ? '' : state.axis === 'themes' ? 'purpose' : 'family'; state.focus = null; configureAxis(); render();
   }));
   document.querySelectorAll('[data-role]').forEach(button => button.addEventListener('click',() => {
     state.role = button.dataset.role; state.focus = null;
