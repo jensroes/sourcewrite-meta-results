@@ -1,0 +1,4 @@
+"Analysis","Studies","Median","95% probability interval","Between-study SD","P(average > 0)"
+"Existing five studies",5,"0.74","[0.20, 1.23]","0.47","99.4%"
+"Six studies including Wilson",6,"0.58","[0.09, 1.07]","0.54","98.8%"
+"Six studies, wider heterogeneity prior",6,"0.57","[0.00, 1.13]","0.61","97.5%"

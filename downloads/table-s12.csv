@@ -1,0 +1,10 @@
+"Outcome","Comparison","Maximum R-hat","Minimum bulk ESS","Minimum tail ESS","Divergences","Maximum tree depth"
+"Integration","Posttest group difference","1.002",1716,1844,0,6
+"Integration","Intervention-group gain","1.005",1591,2347,0,6
+"Integration","Comparator-group gain","1.004",1568,2319,0,7
+"Coverage","Posttest group difference","1.003",1542,2659,0,6
+"Coverage","Intervention-group gain","1.002",1600,2320,0,7
+"Coverage","Comparator-group gain","1.005",1613,2032,0,7
+"Holistic quality","Posttest group difference","1.003",1295,2328,0,7
+"Holistic quality","Intervention-group gain","1.003",784,1532,0,8
+"Holistic quality","Comparator-group gain","1.005",1152,2014,0,7
