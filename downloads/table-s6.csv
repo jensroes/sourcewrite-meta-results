@@ -29,3 +29,7 @@
 "Holistic quality","Omit Noor",31,"0.59","[0.32, 0.87]"
 "Integration","Hähnlein: replace revised scores with original rater 1",22,"0.54","[0.40, 0.70]"
 "Integration","Hähnlein: replace revised scores with original rater 2",22,"0.53","[0.36, 0.71]"
+"Holistic quality","Add Wilson: nominal full-N precision (working SE 0.040)",33,"0.57","[0.31, 0.83]"
+"Holistic quality","Add Wilson: observed-N information proxy (working SE 0.043)",33,"0.57","[0.31, 0.83]"
+"Holistic quality","Add Wilson: observed-N proxy and teacher ICC .10 (working SE 0.114)",33,"0.57","[0.31, 0.83]"
+"Holistic quality","Add Wilson: observed-N proxy, teacher ICC .40 and twice the variance (working SE 0.304)",33,"0.57","[0.32, 0.83]"
