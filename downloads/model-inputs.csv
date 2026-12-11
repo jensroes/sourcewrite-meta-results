@@ -85,7 +85,10 @@
 "vandrie2005","vandrie2005","holistic_quality","posttest","contrast",-0.429666228629135,0.370142480533705
 "vandrie2021","vandrie2021","holistic_quality","posttest","contrast",1.78190182710311,0.263829330918368
 "vandriel2022","vandriel2022","holistic_quality","posttest","contrast",0.955653297981785,0.217784985883614
+"vanockenburg2023_study1","vanockenburg2023","holistic_quality","posttest","contrast",0.747083814578737,0.176518399276955
+"vanockenburg2023_study2","vanockenburg2023","holistic_quality","posttest","contrast",0.763867245280684,0.186039940738679
 "westonsementelli2018","westonsementelli2018","holistic_quality","posttest","contrast",0.228970000532409,0.169873898101096
+"wilson2026awe","wilson2026awe","holistic_quality","posttest","contrast",-0.0489690993459124,0.0425731337098358
 "yupoehner2023","yupoehner2023","holistic_quality","posttest","contrast",1.47929010574233,0.627446542760239
 "zhang2012","zhang2012","holistic_quality","posttest","contrast",1.06863961124173,0.397221262675296
 "braaksma2018_exp2","braaksma2018","holistic_quality","within","intervention",0.225427660513568,0.217165737962286
@@ -105,6 +108,8 @@
 "vandermeulen2023","vandermeulen2023","holistic_quality","within","intervention",0.467554877175494,0.172035756193811
 "vandermeulen2024","vandermeulen2024","holistic_quality","within","intervention",0.50747198377083,0.14746025467867
 "vandrie2021","vandrie2021","holistic_quality","within","intervention",2.26023944855449,0.338340146215037
+"vanockenburg2023_study1","vanockenburg2023","holistic_quality","within","intervention",0.942469619625337,0.181333106920858
+"vanockenburg2023_study2","vanockenburg2023","holistic_quality","within","intervention",0.613896638011589,0.150251690323272
 "wilsonhuang2021","wilsonhuang2021","holistic_quality","within","intervention",0.573163127688496,0.0238355611024006
 "yupoehner2023","yupoehner2023","holistic_quality","within","intervention",0.450997387092717,0.238796853881066
 "zhang2012","zhang2012","holistic_quality","within","intervention",1.73054246891246,0.444413459278137
@@ -124,5 +129,7 @@
 "vandermeulen2023","vandermeulen2023","holistic_quality","within","comparison",0.0792912866442976,0.157280879523494
 "vandermeulen2024","vandermeulen2024","holistic_quality","within","comparison",0.464781868007089,0.158785284310446
 "vandrie2021","vandrie2021","holistic_quality","within","comparison",-0.155481536113604,0.16283145444983
+"vanockenburg2023_study1","vanockenburg2023","holistic_quality","within","comparison",0.15021716812184,0.127555544585263
+"vanockenburg2023_study2","vanockenburg2023","holistic_quality","within","comparison",0.213323232273042,0.130883831249584
 "yupoehner2023","yupoehner2023","holistic_quality","within","comparison",-0.0259012817919176,0.535451904258973
 "zhang2012","zhang2012","holistic_quality","within","comparison",0.914794576748526,0.266335766794768
