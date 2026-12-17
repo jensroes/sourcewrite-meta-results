@@ -11,6 +11,7 @@
 "lehmann2024bridging","lehmann2024bridging","integration","posttest","contrast",1.36803231165838,0.257232095612316
 "linderholm2014","linderholm2014","integration","posttest","contrast",0.0881890436634853,0.26329608709266
 "luna2020","luna2020","integration","posttest","contrast",0.930920630069311,0.255434169405956
+"luna2023","luna2023","integration","posttest","contrast",0.520202473088023,0.250312087218392
 "lundstrom2015","lundstrom2015","integration","posttest","contrast",0.632586470001987,0.241525327088497
 "luo2019_exp1","luo2019","integration","posttest","contrast",0.999004051324706,0.374958520509335
 "luo2019_exp2","luo2019","integration","posttest","contrast",0.0702359324913512,0.187374906647835
@@ -27,11 +28,13 @@
 "du2019","du2019","integration","within","intervention",0.59948342442847,0.206146032548038
 "gonzalezlamas2016","gonzalezlamas2016","integration","within","intervention",2.93325054076893,0.48402343179025
 "luna2020","luna2020","integration","within","intervention",0.789213631306711,0.23424569915773
+"luna2023","luna2023","integration","within","intervention",1.83723998915893,0.343911506631174
 "mateos2018","mateos2018","integration","within","intervention",0.949111254970415,0.186272985521253
 "barzilai2020","barzilai2020","integration","within","comparison",-0.00386072534913511,0.158271383816469
 "cuevas2024","cuevas2024","integration","within","comparison",0.841672913254825,0.193761938290831
 "gonzalezlamas2016","gonzalezlamas2016","integration","within","comparison",1.88364967909542,0.320253151198726
 "luna2020","luna2020","integration","within","comparison",-0.0575147164856651,0.157241701605049
+"luna2023","luna2023","integration","within","comparison",0.619760720874323,0.196932025353481
 "mateos2018","mateos2018","integration","within","comparison",0.187864933897811,0.135628480957815
 "cuevas2024","cuevas2024","coverage","posttest","contrast",0.117496324650935,0.183138377463836
 "gil2008","gil2008","coverage","posttest","contrast",0.749863347492407,0.269409176081052
