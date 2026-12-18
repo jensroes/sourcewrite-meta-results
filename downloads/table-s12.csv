@@ -1,7 +1,7 @@
 "Outcome","Comparison","Maximum R-hat","Minimum bulk ESS","Minimum tail ESS","Divergences","Maximum tree depth","Retained draws per chain"
 "Integration","Posttest group difference","1.001",8030,9444,0,6,10000
-"Integration","Intervention-group gain","1.001",7919,11201,0,7,10000
-"Integration","Comparator-group gain","1.000",7515,9821,0,7,10000
+"Integration","Intervention-group gain","1.000",7799,11895,0,7,10000
+"Integration","Comparator-group gain","1.001",7604,11230,0,8,10000
 "Coverage","Posttest group difference","1.000",8100,12779,0,7,10000
 "Coverage","Intervention-group gain","1.000",7861,12171,0,7,10000
 "Coverage","Comparator-group gain","1.000",8204,10727,0,6,10000

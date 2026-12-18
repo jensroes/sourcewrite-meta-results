@@ -31,12 +31,14 @@
 "luna2020","luna2020","integration","within","intervention",0.789213631306711,0.23424569915773
 "luna2023","luna2023","integration","within","intervention",1.83723998915893,0.343911506631174
 "mateos2018","mateos2018","integration","within","intervention",0.949111254970415,0.186272985521253
+"nadal2021_thesis","nadal2021_thesis","integration","within","intervention",1.2364327484106,0.431141099185973
 "barzilai2020","barzilai2020","integration","within","comparison",-0.00386072534913511,0.158271383816469
 "cuevas2024","cuevas2024","integration","within","comparison",0.841672913254825,0.193761938290831
 "gonzalezlamas2016","gonzalezlamas2016","integration","within","comparison",1.88364967909542,0.320253151198726
 "luna2020","luna2020","integration","within","comparison",-0.0575147164856651,0.157241701605049
 "luna2023","luna2023","integration","within","comparison",0.619760720874323,0.196932025353481
 "mateos2018","mateos2018","integration","within","comparison",0.187864933897811,0.135628480957815
+"nadal2021_thesis","nadal2021_thesis","integration","within","comparison",0,0.232113602452511
 "cuevas2024","cuevas2024","coverage","posttest","contrast",0.117496324650935,0.183138377463836
 "gil2008","gil2008","coverage","posttest","contrast",0.749863347492407,0.269409176081052
 "graesser2007seek_exp1","graesser2007seek","coverage","posttest","contrast",-0.162966284842039,0.34889242396848
